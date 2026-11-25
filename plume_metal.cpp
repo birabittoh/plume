@@ -2770,6 +2770,11 @@ namespace plume {
         dirtyGraphicsState.depthStencil = 1;
     }
 
+    void MetalCommandList::setBlendFactor(const float blendFactor[4]) {
+        memcpy(dynamicBlendFactor, blendFactor, sizeof(dynamicBlendFactor));
+        dirtyGraphicsState.blendColor = 1;
+    }
+
     void MetalCommandList::setCommonClearState() const {
         activeRenderEncoder->setViewport({ 0, 0, static_cast<float>(targetFramebuffer->width), static_cast<float>(targetFramebuffer->height), 0.0f, 1.0f });
         activeRenderEncoder->setScissorRect(clampScissorRectIfNecessary({ 0, 0, static_cast<int32_t>(targetFramebuffer->width), static_cast<int32_t>(targetFramebuffer->height) }, targetFramebuffer));
@@ -3515,6 +3520,12 @@ namespace plume {
                 stateCache.lastDepthBiasClamp = newClamp;
             }
             dirtyGraphicsState.depthBias = 0;
+        }
+
+        // Encoder state, so it is replayed whenever a new encoder marks everything dirty.
+        if (dirtyGraphicsState.blendColor) {
+            activeRenderEncoder->setBlendColor(dynamicBlendFactor[0], dynamicBlendFactor[1], dynamicBlendFactor[2], dynamicBlendFactor[3]);
+            dirtyGraphicsState.blendColor = 0;
         }
 
         // Viewports

@@ -1734,6 +1734,9 @@ namespace plume {
         if (desc.stencilEnabled && desc.dynamicStencilReferenceEnabled) {
             dynamicStates.emplace_back(VK_DYNAMIC_STATE_STENCIL_REFERENCE);
         }
+        if (desc.dynamicBlendFactorEnabled) {
+            dynamicStates.emplace_back(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
+        }
 
         if (desc.dynamicDepthBiasEnabled) {
             dynamicStates.emplace_back(VK_DYNAMIC_STATE_DEPTH_BIAS);
@@ -3485,6 +3488,10 @@ namespace plume {
 
     void VulkanCommandList::setStencilReference(uint32_t stencilReference) {
         vkCmdSetStencilReference(vk, VK_STENCIL_FACE_FRONT_AND_BACK, stencilReference);
+    }
+
+    void VulkanCommandList::setBlendFactor(const float blendFactor[4]) {
+        vkCmdSetBlendConstants(vk, blendFactor);
     }
 
     static void clearCommonRectVector(uint32_t width, uint32_t height, const RenderRect *clearRects, uint32_t clearRectsCount, std::vector<VkClearRect> &rectVector) {

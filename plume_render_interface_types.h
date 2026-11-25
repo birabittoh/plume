@@ -1298,6 +1298,8 @@ namespace plume {
         // Take the reference from RenderCommandList::setStencilReference instead of
         // stencilReference, so pipelines that differ only by it can be shared.
         bool dynamicStencilReferenceEnabled = false;
+        // Take the BLEND_FACTOR constants from RenderCommandList::setBlendFactor.
+        bool dynamicBlendFactorEnabled = false;
         RenderStencilFaceDesc stencilFrontFace;
         RenderStencilFaceDesc stencilBackFace;
         RenderMultisampling multisampling;

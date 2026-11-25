@@ -150,6 +150,10 @@ namespace plume {
         // again after binding such a pipeline: Vulkan drops the value whenever a
         // pipeline with a static reference is bound in between.
         virtual void setStencilReference(uint32_t stencilReference) = 0;
+        // The constants BLEND_FACTOR and INV_BLEND_FACTOR read. Vulkan only takes
+        // them for pipelines created with dynamicBlendFactorEnabled, so set them
+        // again after binding one.
+        virtual void setBlendFactor(const float blendFactor[4]) = 0;
         virtual void clearColor(uint32_t attachmentIndex = 0, RenderColor colorValue = RenderColor(), const RenderRect *clearRects = nullptr, uint32_t clearRectsCount = 0) = 0;
         virtual void clearDepthStencil(bool clearDepth = true, bool clearStencil = true, float depthValue = 1.0f, uint32_t stencilValue = 0, const RenderRect *clearRects = nullptr, uint32_t clearRectsCount = 0) = 0;
         virtual void copyBufferRegion(RenderBufferReference dstBuffer, RenderBufferReference srcBuffer, uint64_t size) = 0;

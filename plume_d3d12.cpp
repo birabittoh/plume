@@ -2305,6 +2305,11 @@ namespace plume {
         dynamicStencilRef = stencilReference;
     }
 
+    void D3D12CommandList::setBlendFactor(const float blendFactor[4]) {
+        // Command list state on D3D12, never part of a pipeline.
+        d3d->OMSetBlendFactor(blendFactor);
+    }
+
     void D3D12CommandList::clearColor(uint32_t attachmentIndex, RenderColor colorValue, const RenderRect *clearRects, uint32_t clearRectsCount) {
         assert(targetFramebuffer != nullptr);
         assert(attachmentIndex < targetFramebuffer->colorTargets.size());
