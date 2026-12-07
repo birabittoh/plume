@@ -129,6 +129,19 @@ if(APPLE)
     target_include_directories(plume PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/contrib/metal-cpp
     )
+
+    # plume_apple.mm calls CoreFoundation/IOKit directly (device vendor
+    # lookup) and imports AppKit/Foundation; none of the four are linked
+    # anywhere else in this static library, so consumers linking `plume`
+    # got undefined symbols (CFRelease, IOServiceGetMatchingService,
+    # NSThread, objc_msgSend, ...) at final link time. PUBLIC so the flags
+    # reach whatever executable ultimately links this static library.
+    target_link_libraries(plume PUBLIC
+        "-framework AppKit"
+        "-framework Foundation"
+        "-framework CoreFoundation"
+        "-framework IOKit"
+    )
 endif()
 
 # Add examples if requested
